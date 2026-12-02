@@ -7,7 +7,7 @@ import ProjectCard from './component/ProjectCard';
 import Modal from './component/Modal';
 import withLogger from './hoc/withLogger';
 import './styles/global.css';
-import './styles/variables.scss';
+import './styles/variables.scss'; 
 
 const ContactForm = lazy(() => import('./component/ContactForm'));
 
