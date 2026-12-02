@@ -1,16 +1,16 @@
 import React, { useState, useEffect, useMemo, useCallback, useTransition, useContext, Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import { ThemeProvider, ThemeContext } from './context/ThemeContext';
-import headerStyles from './components/Header.module.css';
-import LegacyBadge from './components/LegacyBadge';
-import ProjectCard from './components/ProjectCard';
-import Modal from './components/Modal';
+import headerStyles from './component/Header.module.css';
+import LegacyBadge from './component/LegacyBadge';
+import ProjectCard from './component/ProjectCard';
+import Modal from './component/Modal';
 import withLogger from './hoc/withLogger';
 import './styles/global.css';
 import './styles/variables.scss';
 
 // React Suspense (Lazy loading the Contact Form)
-const ContactForm = lazy(() => import('./components/ContactForm'));
+const ContactForm = lazy(() => import('./component/ContactForm'));
 
 // Wrapping ProjectCard with our HOC
 const LoggedProjectCard = withLogger(ProjectCard, 'ProjectCard');
@@ -120,4 +120,3 @@ export default function App() {
     </ThemeProvider>
   );
 }
-
