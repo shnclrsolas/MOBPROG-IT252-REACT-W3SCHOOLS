@@ -9,41 +9,34 @@ import withLogger from './hoc/withLogger';
 import './styles/global.css';
 import './styles/variables.scss';
 
-// React Suspense (Lazy loading the Contact Form)
 const ContactForm = lazy(() => import('./component/ContactForm'));
 
-// Wrapping ProjectCard with our HOC
 const LoggedProjectCard = withLogger(ProjectCard, 'ProjectCard');
 
 const PortfolioContent = () => {
-  const { state, dispatch } = useContext(ThemeContext); // useContext
-  const [selectedProject, setSelectedProject] = useState(null); // useState
+  const { state, dispatch } = useContext(ThemeContext);
+  const [selectedProject, setSelectedProject] = useState(null);
   const [filter, setFilter] = useState('ALL');
-  const [isPending, startTransition] = useTransition(); // React Transitions
+  const [isPending, startTransition] = useTransition();
 
-  // Sample APC 2nd Year Projects
   const projects = [
     { id: 1, title: "APC Shuttle Tracker", course: "MOBPROG", techStack: ["React Native", "Firebase"], isCompleted: true },
     { id: 2, title: "Makati Cafeteria Queue App", course: "WEBPROG", techStack: ["React", "Node.js"], isCompleted: false },
     { id: 3, title: "SoCIT Org Portal", course: "SYSARCH", techStack: ["React", "Sass"], isCompleted: true }
   ];
 
-  // useEffect Hook (Updates document title)
   useEffect(() => {
     document.title = state.darkMode ? "APC Portfolio (Dark)" : "APC Portfolio (Light)";
   }, [state.darkMode]);
 
-  // useMemo Hook (Caches filtered list calculation)
   const filteredProjects = useMemo(() => {
     return projects.filter(p => filter === 'ALL' ? true : p.isCompleted);
   }, [filter]);
 
-  // useCallback Hook (Memoizes event handler)
   const handleSelectProject = useCallback((title) => {
     setSelectedProject(title);
   }, []);
 
-  // Using useTransition for non-urgent UI filter updates
   const handleFilterChange = (newFilter) => {
     startTransition(() => {
       setFilter(newFilter);
@@ -58,7 +51,6 @@ const PortfolioContent = () => {
     }}>
       <LegacyBadge />
       
-      {/* Navigation using CSS Modules & React Router */}
       <nav className={headerStyles.navbar}>
         <h2>Juan Dela Cruz | APC</h2>
         <div>
@@ -80,7 +72,6 @@ const PortfolioContent = () => {
                 {isPending && <span> Filtering...</span>}
               </div>
 
-              {/* React Lists using .map() */}
               <div className="project-grid">
                 {filteredProjects.map((proj) => (
                   <LoggedProjectCard 
@@ -101,7 +92,6 @@ const PortfolioContent = () => {
         </Routes>
       </main>
 
-      {/* React Portal Modal */}
       <Modal 
         isOpen={!!selectedProject} 
         onClose={() => setSelectedProject(null)} 
